@@ -10,7 +10,7 @@
      4. 画面（タイトル・ジャンル・ゲームえらび・せってい・結果）
      5. ゲーム50本
    ============================================================ */
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const SAVE_KEY = 'tenori50_v1';
 
 /* ---------- 計算の道具 ---------- */
@@ -606,7 +606,7 @@ function addGame(d) { d.no = GAMES.length + 1; d.color = GENRES.find(g => g.id =
 const App = {
   w: 375, h: 667, rot: false, safe: { t: 0, r: 0, b: 0, l: 0 }, u: 1, touch: matchMedia('(pointer: coarse)').matches, mode: 'solo', game: null, screen: '', auto: true,
   /* 画面の座標 → アプリの中の座標（よこ向き表示の時は90度まわっている） */
-  toLocal(cx, cy) { return this.rot ? { x: cy, y: this.w0 - cx } : { x: cx, y: cy }; }
+  toLocal(cx, cy) { const r = $('#app').getBoundingClientRect(); return this.rot ? { x: cy - r.top, y: r.right - cx } : { x: cx - r.left, y: cy - r.top }; }
 };
 
 class Play {
@@ -1034,8 +1034,23 @@ const UI = {
 };
 
 /* ---------- 画面の大きさ・向き ---------- */
+/* 画面の大きさとセーフエリアの今の値。変わった時だけ作り直す */
+function viewSig() { const cs = getComputedStyle($('#safe')); return [innerWidth, innerHeight, cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(); }
+/* iOSのホーム画面起動では、回転後にページがステータスバーの分ずれたまま残り、
+   見た目より上で当たり判定することがある。いちばん上に戻して直す。
+   nudge：ずれが数値に出ない時のため、一瞬だけスクロールできる状態にして戻す */
+function unscroll(nudge) {
+  const h = document.documentElement;
+  if (nudge && navigator.standalone) { h.classList.add('nudge'); scrollTo(0, 1); setTimeout(() => { scrollTo(0, 0); h.classList.remove('nudge'); }, 50); }
+  else { scrollTo(0, 0); h.scrollTop = 0; document.body.scrollTop = 0; }
+}
+/* 回転直後のiOSは古い値を返すことがあるので、時間をあけて何回か確かめる */
+function watchView() {
+  (App.rz || []).forEach(clearTimeout);
+  App.rz = [120, 350, 700, 1200].map((t, i) => setTimeout(() => { unscroll(i > 0); if (viewSig() !== App.sig) resize(); }, t));
+}
 function measure() {
-  const p = $('#safe'), cs = getComputedStyle(p), f = k => parseFloat(cs[k]) || 0, W = innerWidth, H = innerHeight; App.w0 = W; App.h0 = H;
+  const p = $('#safe'), cs = getComputedStyle(p), f = k => parseFloat(cs[k]) || 0, W = innerWidth, H = innerHeight; App.sig = viewSig();
   const s = { t: f('paddingTop'), r: f('paddingRight'), b: f('paddingBottom'), l: f('paddingLeft') };
   const g = App.game; App.rot = !!(g && g.orientL && App.touch && H > W); const el = $('#app');
   if (App.rot) { App.w = H; App.h = W; App.safe = { t: s.r, r: s.b, b: s.l, l: s.t }; el.style.cssText = `width:${H}px;height:${W}px;transform:translateX(${W}px) rotate(90deg)`; }
@@ -1112,8 +1127,8 @@ function step(dt, paint) {
 /* ---------- 起動 ---------- */
 function boot() {
   Save.load(); fxc = $('#fx'); fx = fxc.getContext('2d'); if (!View.init($('#gl'))) { $('#err').className = 'show'; return; } _v1 = new V3(); _v2 = new V3(); $('#err').remove(); measure(); View.size(App.w, App.h); fxSize(); Menu.init(); Menu.resize(); UI.init(); bindInput();
-  UI.show('title'); addEventListener('resize', () => { clearTimeout(App.rz); App.rz = setTimeout(() => { if (innerWidth !== App.w0 || innerHeight !== App.h0) resize(); }, 120); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (App.game && App.game.state === 'play' && !App.game.paused) UI.pause(); if (Snd.ac) Snd.ac.suspend().catch(() => { }); } else { if (Snd.ac) Snd.ac.resume().catch(() => { }); checkVer(); } });
+  UI.show('title'); for (const n of ['resize', 'orientationchange', 'pageshow']) addEventListener(n, watchView); if (window.visualViewport) visualViewport.addEventListener('resize', watchView);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (App.game && App.game.state === 'play' && !App.game.paused) UI.pause(); if (Snd.ac) Snd.ac.suspend().catch(() => { }); } else { if (Snd.ac) Snd.ac.resume().catch(() => { }); checkVer(); watchView(); } });
   checkVer(); if (!/[?&]manual/.test(location.search)) requestAnimationFrame(loop); else App.auto = false; window.TENORI = { App, UI, GAMES, GAME, GENRES, step, startGame, Menu, View, Save, K, D, BG, Intro, resize, measure, launch };
 }
 

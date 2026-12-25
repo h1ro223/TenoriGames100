@@ -15,6 +15,8 @@ svg { display: block; width: 100%; height: 100%; }
 .hide { display: none !important; }
 #safe { position: fixed; visibility: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #app { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+/* 回転後のタップずれ直し（script.js の unscroll）。一瞬だけ付ける */
+html.nudge, html.nudge body { position: static; height: calc(100% + 80px); }
 #stage, #ui, #ready, #pop, #wipe, #bg { position: absolute; inset: 0; }
 #gl, #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #fx { pointer-events: none; }
