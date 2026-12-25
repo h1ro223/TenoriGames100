@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>てのりゲームズ50</title>
+<meta name="description" content="スポーツ・レース・パズル・縁日まで。スマホでさくっと遊べるミニゲーム50本。1台でふたり対戦もできます。">
+<meta name="theme-color" content="#eceee8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="てのり50">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- made by hiro / ヒロ  https://github.com/h1ro223 -->
+<div id="safe" aria-hidden="true"></div>
+<div id="app" data-s="title">
+  <div id="stage">
+    <div id="bg" aria-hidden="true"><i class="ry"></i><i class="pt"></i><i class="lt"></i></div>
+    <canvas id="gl"></canvas>
+    <canvas id="fx"></canvas>
+  </div>
+  <div id="ui"></div>
+  <div id="hud"></div>
+  <div id="ready" class="hide"></div>
+  <div id="pop"></div>
+  <div id="wipe" aria-hidden="true"></div>
+</div>
+<div id="err">
+  <p>ゲームの読みこみに しっぱいしました。<br>電波のよい所で もう一度 ひらいてください。</p>
+  <button onclick="location.reload()">もう一度 読みこむ</button>
+  <noscript>JavaScript を オンにしてください。</noscript>
+</div>
+<!-- 使用ライブラリ：Three.js r159（MIT License）。1つ目が読めない時は2つ目から読みこむ -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>window.THREE || document.write('<script src="https://unpkg.com/three@0.159.0/build/three.min.js"><\/script>')</script>
+<script src="./script.js"></script>
+</body>
+</html>

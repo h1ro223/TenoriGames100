@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>てのりゲームズ50</title>
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#c)">
+  <rect width="512" height="512" fill="#ffc21a"/>
+  <!-- 手のひら（ふちどり→白） -->
+  <g fill="none" stroke-linecap="round"><path d="M236 392L84 276" stroke="#23272e" stroke-width="94"/><path d="M230 400L60 334" stroke="#23272e" stroke-width="94"/><path d="M236 410L82 388" stroke="#23272e" stroke-width="92"/><path d="M290 400L430 268" stroke="#23272e" stroke-width="100"/><path d="M262 430L268 560" stroke="#23272e" stroke-width="164"/></g><ellipse cx="258" cy="398" rx="130" ry="84" fill="#23272e"/>
+  <g fill="none" stroke-linecap="round"><path d="M236 392L84 276" stroke="#ffffff" stroke-width="58"/><path d="M230 400L60 334" stroke="#ffffff" stroke-width="58"/><path d="M236 410L82 388" stroke="#ffffff" stroke-width="56"/><path d="M290 400L430 268" stroke="#ffffff" stroke-width="64"/><path d="M262 430L268 560" stroke="#ffffff" stroke-width="128"/></g><ellipse cx="258" cy="398" rx="112" ry="66" fill="#ffffff"/>
+  <g stroke="#23272e" stroke-width="13" stroke-linecap="round"><path d="M96 312l74 40M96 364l62 18"/></g>
+  <!-- サイコロ -->
+  <g stroke="#23272e" stroke-width="20" stroke-linejoin="round">
+    <path d="M256 44l132 68-132 68-132-68z" fill="#fff"/>
+    <path d="M124 112l132 68v158l-132-68z" fill="#ff5648"/>
+    <path d="M388 112l-132 68v158l132-68z" fill="#2c7dff"/>
+  </g>
+  <ellipse cx="256" cy="112" rx="40" ry="21" fill="#23272e"/>
+  <g fill="#fff"><ellipse cx="162" cy="172" rx="16" ry="22" transform="rotate(-14 162 172)"/><ellipse cx="219" cy="276" rx="16" ry="22" transform="rotate(-14 219 276)"/>
+  <ellipse cx="351" cy="172" rx="16" ry="22" transform="rotate(14 351 172)"/><ellipse cx="322" cy="224" rx="16" ry="22" transform="rotate(14 322 224)"/><ellipse cx="293" cy="276" rx="16" ry="22" transform="rotate(14 293 276)"/></g>
+  </g>
+</svg>
