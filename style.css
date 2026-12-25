@@ -1,5 +1,5 @@
 /* ============================================================
-   てのりゲームズ50  style.css
+   てのりゲームズ100  style.css
    --u は script.js が画面の大きさに合わせて決める「1あたりのpx」。
    文字もボタンも --u で作るので、どの画面でもスクロールなしで収まる。
    ============================================================ */
@@ -73,7 +73,7 @@ html.nudge, html.nudge body { position: static; height: calc(100% + 80px); }
 .land .tbtn .btn { min-height: calc(var(--u) * 52); font-size: calc(var(--u) * 18); }
 .land .foot { left: auto; right: calc(var(--sr) + var(--u) * 26); width: calc(var(--u) * 270); }
 .in .logo .lc { animation: lc .7s calc(var(--i) * 50ms) both cubic-bezier(.3, 1.6, .5, 1); }
-.in .logo .l50 rect, .in .logo .l50 g { animation: l5 .55s .5s both cubic-bezier(.3, 1.7, .5, 1); transform-origin: 70px -50px; }
+.in .logo .l50 rect, .in .logo .l50 g { animation: l5 .55s .5s both cubic-bezier(.3, 1.7, .5, 1); transform-origin: 121px -50px; }
 .in .tbtn .btn { animation: up .5s .35s both cubic-bezier(.3, 1.4, .5, 1); }
 .in .tbtn .btn + .btn { animation-delay: .43s; }
 @keyframes lc { from { transform: translateY(-120px); opacity: 0; } }
@@ -85,6 +85,7 @@ html.nudge, html.nudge body { position: static; height: calc(100% + 80px); }
 .land .scr { max-width: calc(var(--u) * 900); }
 .scr header { display: flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 48); flex: none; }
 .scr header h2 { font-size: calc(var(--u) * 20); font-weight: 800; flex: 1; white-space: nowrap; }
+.scr > header > h2 { min-width: 0; font-size: min(calc(var(--u) * 20), calc((100vw - var(--u) * 200) / 10.8)); }
 .scr header .seg { margin-left: auto; }
 .gnav { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .gnav h2 { color: var(--ink); text-align: center; font-size: calc(var(--u) * 16) !important; flex: none !important; min-width: calc(var(--u) * 86); }
@@ -119,6 +120,7 @@ html.nudge, html.nudge body { position: static; height: calc(100% + 80px); }
 .fcell:nth-child(4) { grid-column: 2 / span 2; }
 .fcell .slot { flex: 1; width: 100%; min-height: 0; }
 .fcell b { font-size: calc(var(--u) * 13.500); font-weight: 800; white-space: nowrap; line-height: 1.35; }
+.fcell b.lg { font-size: calc(var(--u) * 11.500); line-height: 1.58; letter-spacing: -.02em; }
 .fcell em { font-style: normal; font-size: calc(var(--u) * 11.500); color: var(--sub); line-height: calc(var(--u) * 14); }
 .fcell.on { box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--c); }
 .fcell.on b { background: var(--c); color: var(--white); border-radius: 99px; padding: 0 calc(var(--u) * 9); }
