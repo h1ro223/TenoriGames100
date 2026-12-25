@@ -10,7 +10,7 @@
      4. 画面（タイトル・ジャンル・ゲームえらび・せってい・結果）
      5. ゲーム50本
    ============================================================ */
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const SAVE_KEY = 'tenori50_v1';
 
 /* ---------- 計算の道具 ---------- */
@@ -676,7 +676,7 @@ class Play {
   pop3(s, v, c, size, o) { const p = this.proj(v); this.pop(s, p.x, p.y, c, size, o); }
   /* 帯のメッセージ */
   banner(s, c = this.def.color, d = 1.1, sub) { this.ban = { s, c, d, t: 0, sub }; return this.sleep(d); }
-  hud(o) { for (const k in o) if (this.hudV[k] !== o[k]) { this.hudV[k] = o[k]; UI.hudSet(k, o[k]); } }
+  hud(o) { for (const k in o) if (JSON.stringify(this.hudV[k]) !== JSON.stringify(o[k])) { this.hudV[k] = o[k]; UI.hudSet(k, o[k]); } } /* 配列は中身で比べる（同じ値なら書き直さない） */
 
   /* ---- 指の操作部品 ---- */
   /* 丸ボタン・四角ボタン。毎フレーム drawBtns で描く */
@@ -992,7 +992,7 @@ const UI = {
   how(d) { this.pop(`<h2>${d.name}</h2><div class="scroll"><ul>${d.how.map(l => `<li>${l}</li>`).join('')}</ul></div><button class="btn main" data-a="close">とじる</button>`, 'how'); const s = $('#pop .scroll'), f = () => s.classList.toggle('more', s.scrollTop + s.clientHeight < s.scrollHeight - 6); s.addEventListener('scroll', f, { passive: true }); f(); },
   settings() { const s = Save.d.set, t = (k, n) => `<button class="tog ${s[k] ? 'on' : ''}" role="switch" aria-checked="${s[k]}" data-a="tog" data-v="${k}"><span>${n}</span><i></i></button>`; this.pop(`<h2>せってい</h2><div class="togs">${t('bgm', 'おんがく')}${t('se', 'こうかおん')}${navigator.vibrate ? t('vib', 'しんどう') : ''}${t('light', '軽さゆうせん')}</div><div class="row"><button class="btn sub" data-a="wipe">きろくを けす</button><button class="btn main" data-a="close">とじる</button></div>`, 'set'); },
   pause() { const g = App.game; if (!g || g.state === 'over' || g.state === 'ready') return; if (!g.paused) { g.paused = true; Snd.play('back'); } this.pop(`<h2>ちょっと きゅうけい</h2><button class="btn main" data-a="resume">つづける</button><div class="row"><button class="btn sub" data-a="retry">はじめから</button><button class="btn sub" data-a="how">あそびかた</button></div><button class="btn sub" data-a="quit">ゲームを やめる</button>`, 'pz'); },
-  hudSet(k, v) { const e = $('#hud .' + k); if (!e) return; if (v === null || v === undefined) { e.className = k + ' hide'; return; } e.className = k; const [a, b] = Array.isArray(v) ? v : ['', v]; e.innerHTML = (a ? `<small>${a}</small>` : '') + `<b>${b}</b>`; if (k === 'l') { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } },
+  hudSet(k, v) { const e = $('#hud .' + k); if (!e) return; if (v === null || v === undefined) { e.className = k + ' hide'; return; } e.className = k; const [a, b] = Array.isArray(v) ? v : ['', v]; e.innerHTML = (a ? `<small>${a}</small>` : '') + `<b>${b}</b>`; if (k === 'l') { const now = performance.now(), calm = now - (e.changed || 0) > 400; e.changed = now; if (calm) { void e.offsetWidth; e.classList.add('bump'); } } }, /* きょりなど続けて増える間は、拡大をくり返さない */
   hudInit(g) { const b = g.box, h = $('#hud'); h.className = 'show' + (g.face ? ' face' : ''); h.innerHTML = `<button class="ico pz" data-a="pause" aria-label="とめる">${IC.pause}</button><div class="l hide"></div><div class="c hide"></div><div class="r hide"></div>`; this.hudPos(g); for (const k in g.hudV) this.hudSet(k, g.hudV[k]); },
   hudPos(g) { const h = $('#hud'), b = g.box; if (g.face) h.style.cssText = `left:${max(App.safe.l, g.box.x - 60 * App.u)}px;top:${App.h / 2}px`; else h.style.cssText = `left:${b.x}px;width:${b.w}px;top:${App.safe.t}px;height:${g.bar}px`; },
   ready(g) {
